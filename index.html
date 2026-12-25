@@ -1,132 +1,234 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prosta lista codziennych zadań z harmonogramem">
-  <title>Moje zadania</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app-shell">
-    <header class="app-header">
-      <div class="brand-mark" aria-hidden="true">&#10003;</div>
-      <div>
-        <p class="eyebrow">DZISIAJ</p>
-        <h1>Moje zadania</h1>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Task List</title>
+    <meta
+      name="description"
+      content="Organize tasks, priorities and deadlines on a personal timeline. Stored in this browser."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap">
+        <div class="brand">
+          <img src="./favicon.svg" alt="" width="34" height="34" />Daily Task
+          List
+        </div>
+        <div class="tools">
+          <select id="lang" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="pl">PL</option>
+          </select>
+          <button id="theme" class="icon" data-label="Dark mode"></button>
+        </div>
       </div>
     </header>
-
-    <section class="task-panel" aria-labelledby="task-heading">
-      <h2 id="task-heading" class="visually-hidden">Zarządzanie zadaniami</h2>
-
-      <form id="task-form" class="task-form" novalidate>
-        <div class="task-form-main">
-          <label class="visually-hidden" for="task-input">Nowe zadanie</label>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <p id="today"></p>
+          <h1></h1>
+        </div>
+        <div class="tabs" role="tablist" data-label="View">
+          <button
+            role="tab"
+            id="list-tab"
+            aria-controls="list-panel"
+            data-icon="list"
+            data-t="List"
+          ></button>
+          <button
+            role="tab"
+            id="timeline-tab"
+            aria-controls="timeline-panel"
+            data-icon="timeline"
+            data-t="Timeline"
+          ></button>
+        </div>
+      </div>
+      <div id="demo-note" hidden>
+        <span data-t="Sample tasks · Changes are temporary"></span
+        ><button id="exit" data-t="Exit demo"></button>
+      </div>
+      <p role="status" id="storage-note"></p>
+      <form id="task-form" novalidate>
+        <div class="quick">
           <input
             id="task-input"
-            name="task"
-            type="text"
-            placeholder="Co chcesz dziś zrobić?"
+            name="text"
+            data-label="New task"
+            data-placeholder="What needs to be done?"
             maxlength="120"
             autocomplete="off"
             required
+          />
+          <button
+            class="icon"
+            id="details"
+            type="button"
+            aria-controls="options"
+            aria-expanded="false"
+            data-label="Task details"
+            data-icon="details"
+          ></button>
+          <button
+            class="primary add-button"
+            data-icon="plus"
+            data-label="Add task"
           >
-          <button class="add-button" type="submit">Dodaj</button>
+            <span data-t="Add task"></span>
+          </button>
         </div>
-
-        <div class="task-options">
-          <label class="form-field" for="task-start-at">
-            <span>Rozpoczęcie <small>(opcjonalnie)</small></span>
-            <input id="task-start-at" name="startAt" type="datetime-local" aria-describedby="task-date-error">
-          </label>
-
-          <label class="form-field" for="task-due-at">
-            <span>Zakończenie <small>(opcjonalnie)</small></span>
-            <input id="task-due-at" name="dueAt" type="datetime-local" aria-describedby="task-date-error">
-          </label>
-
-          <label class="form-field priority-field" for="task-priority">
-            <span>Priorytet</span>
-            <select id="task-priority" name="priority">
-              <option value="low">Niski</option>
-              <option value="normal" selected>Normalny</option>
-              <option value="high">Wysoki</option>
-            </select>
-          </label>
-        </div>
-        <p id="task-date-error" class="form-error" role="alert" hidden></p>
+        <div id="options" class="fields" hidden></div>
+        <p id="task-date-error" class="form-error" role="alert"></p>
       </form>
-
-      <div class="task-search">
-        <label class="search-field" for="task-search">
-          <span class="visually-hidden">Szukaj zadań</span>
-          <input id="task-search" type="search" placeholder="Szukaj zadań" autocomplete="off">
-        </label>
-        <button
-          id="clear-search"
-          class="clear-search-button"
-          type="button"
-          aria-label="Wyczyść wyszukiwanie"
-          title="Wyczyść wyszukiwanie"
-          hidden
-        >&times;</button>
+      <div class="toolbar">
+        <div role="group" data-label="Status" class="filters">
+          <button data-filter="all" data-t="All"></button
+          ><button data-filter="active" data-t="Active"></button
+          ><button data-filter="completed" data-t="Completed"></button>
+        </div>
+        <div class="search">
+          <span data-icon="search"></span
+          ><input
+            id="task-search"
+            type="search"
+            data-label="Search tasks"
+            data-placeholder="Search tasks"
+            autocomplete="off"
+          /><button
+            id="clear-search"
+            class="icon"
+            data-label="Clear search"
+            data-icon="close"
+            hidden
+          ></button>
+        </div>
       </div>
-
-      <div class="task-filters" role="group" aria-label="Filtruj zadania">
-        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
-        <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Aktywne</button>
-        <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Wykonane</button>
-      </div>
-
-      <div class="view-tabs" role="tablist" aria-label="Widok zadań">
-        <button id="list-tab" class="view-tab active" type="button" role="tab" aria-selected="true" aria-controls="list-panel" tabindex="0">Lista</button>
-        <button id="timeline-tab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="timeline-panel" tabindex="-1">Harmonogram</button>
-      </div>
-
-      <div class="task-summary" aria-live="polite">
-        <span id="task-count">Aktywne: 0 &bull; Wykonane: 0</span>
-        <button id="clear-completed" class="text-button" type="button" hidden>Usuń wykonane</button>
-      </div>
-
       <section id="list-panel" role="tabpanel" aria-labelledby="list-tab">
-        <ul id="task-list" class="task-list" aria-label="Codzienne zadania"></ul>
-
-        <div id="empty-state" class="empty-state">
-          <div class="empty-icon" aria-hidden="true">&#10003;</div>
-          <p id="empty-title">Lista jest pusta</p>
-          <span id="empty-description">Dodaj pierwsze zadanie powyżej.</span>
+        <ul id="task-list" data-label="Tasks"></ul>
+        <div id="empty-state" class="empty">
+          <span data-icon="list"></span>
+          <h2></h2>
+          <p></p>
+          <button
+            id="sample"
+            data-icon="demo"
+            data-t="Try with sample tasks"
+          ></button>
         </div>
       </section>
-
-      <section id="timeline-panel" class="timeline-panel" role="tabpanel" aria-labelledby="timeline-tab" hidden>
-        <div class="timeline-toolbar">
-          <div>
-            <h2>Oś czasu</h2>
-            <p>Zakresy zadań w wybranym roku</p>
-          </div>
-          <div class="year-controls" role="group" aria-label="Wybierz rok">
-            <button id="previous-year" class="icon-button" type="button" aria-label="Poprzedni rok" title="Poprzedni rok">&#8592;</button>
-            <label class="visually-hidden" for="timeline-year">Rok harmonogramu</label>
-            <input id="timeline-year" type="number" min="1" max="9999" inputmode="numeric">
-            <button id="next-year" class="icon-button" type="button" aria-label="Następny rok" title="Następny rok">&#8594;</button>
-          </div>
+      <section
+        id="timeline-panel"
+        role="tabpanel"
+        aria-labelledby="timeline-tab"
+        hidden
+      >
+        <div class="years">
+          <button
+            class="icon"
+            id="previous-year"
+            data-label="Previous year"
+            data-icon="left"
+          ></button
+          ><input
+            id="timeline-year"
+            type="number"
+            min="1"
+            max="9999"
+            data-label="Year"
+          /><button
+            class="icon"
+            id="next-year"
+            data-label="Next year"
+            data-icon="right"
+          ></button
+          ><span id="timeline-skipped"></span>
         </div>
-
-        <p id="timeline-skipped" class="timeline-skipped" aria-live="polite"></p>
-        <div id="timeline-scroll" class="timeline-scroll" tabindex="0" aria-label="Harmonogram zadań, przewijany poziomo">
-          <div id="timeline" class="timeline"></div>
+        <div
+          id="timeline-scroll"
+          role="region"
+          data-label="Annual timeline"
+          tabindex="0"
+        >
+          <div id="timeline"></div>
         </div>
-        <div id="timeline-empty" class="empty-state" hidden>
-          <p>Brak zadań w tym roku</p>
-          <span>Zmień rok, filtr albo uzupełnij daty zadania.</span>
-        </div>
+        <div
+          id="timeline-empty"
+          class="empty"
+          data-t="No scheduled tasks this year"
+        ></div>
       </section>
-    </section>
-
-    <p id="storage-note" class="storage-note" role="status">Zadania są zapisywane w tej przeglądarce.</p>
-  </main>
-
-  <script src="script.js"></script>
-</body>
+      <div class="summary">
+        <span id="task-count" aria-live="polite"></span
+        ><button id="clear-completed" data-t="Clear completed" hidden></button>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="undo-bar" hidden>
+        <span aria-live="polite"></span
+        ><button id="undo" data-icon="undo" data-t="Undo"></button>
+      </div>
+    </main>
+    <footer class="wrap" id="footer"></footer>
+    <template id="field-template">
+      <label
+        ><span data-t="Start"></span
+        ><input
+          type="datetime-local"
+          name="startAt"
+          min="0001-01-01T00:00"
+          max="9999-12-31T23:59"
+      /></label>
+      <label
+        ><span data-t="Due"></span
+        ><input
+          type="datetime-local"
+          name="dueAt"
+          min="0001-01-01T00:00"
+          max="9999-12-31T23:59"
+      /></label>
+      <label
+        ><span data-t="Priority"></span
+        ><select name="priority">
+          <option value="low" data-t="Low"></option>
+          <option value="normal" selected data-t="Normal"></option>
+          <option value="high" data-t="High"></option></select
+      ></label>
+    </template>
+    <template id="edit-template"
+      ><li class="task-item editing">
+        <form class="task-edit-form" novalidate>
+          <label
+            ><span data-t="Task name"></span
+            ><input
+              class="edit-task-text"
+              name="text"
+              maxlength="120"
+              autocomplete="off"
+              required
+          /></label>
+          <div class="fields"></div>
+          <p class="form-error" role="alert" id="edit-error"></p>
+          <div class="edit-actions">
+            <button
+              type="button"
+              class="cancel-edit-button"
+              data-t="Cancel"
+            ></button
+            ><button
+              type="button"
+              class="copy primary"
+              hidden
+              data-t="Save as new"
+            ></button
+            ><button class="save-edit-button primary" data-t="Save"></button>
+          </div>
+        </form></li
+    ></template>
+  </body>
 </html>
