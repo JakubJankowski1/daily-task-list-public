@@ -1,37 +1,35 @@
-import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, resolve, sep } from "node:path";
+import { extname } from "node:path";
 
-const root = resolve(import.meta.dirname, "..");
-const port = 4173;
-const contentTypes = {
-  ".css": "text/css; charset=utf-8",
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
+const types = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".svg": "image/svg+xml",
 };
-
 const server = createServer(async (request, response) => {
-  const pathname = new URL(request.url, `http://${request.headers.host}`).pathname;
-  const requestedPath = pathname === "/" ? "index.html" : pathname.slice(1);
-  const filePath = resolve(root, requestedPath);
-
-  if (filePath !== root && !filePath.startsWith(`${root}${sep}`)) {
-    response.writeHead(403).end("Forbidden");
+  const path = request.url.split("?")[0];
+  const file = path === "/" ? "/index.html" : path;
+  if (
+    !/^\/(index\.html|style\.css|favicon\.svg|src\/[a-z-]+\.js)$/.test(file)
+  ) {
+    response.writeHead(404).end("Not found");
     return;
   }
-
   try {
-    const fileStats = await stat(filePath);
-    if (!fileStats.isFile()) throw new Error("Not a file");
-
-    response.writeHead(200, {
-      "Content-Type": contentTypes[extname(filePath)] ?? "application/octet-stream",
-    });
-    createReadStream(filePath).pipe(response);
+    const contents = await readFile(new URL(".." + file, import.meta.url));
+    response
+      .writeHead(200, {
+        "Content-Type": types[extname(file)] + "; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      })
+      .end(contents);
   } catch {
     response.writeHead(404).end("Not found");
   }
 });
-
-server.listen(port, "127.0.0.1");
+server.listen(4173, "127.0.0.1", () =>
+  console.log("Daily Task List at http://127.0.0.1:4173/"),
+);

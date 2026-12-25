@@ -2,14 +2,26 @@
   "name": "daily-task-list",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@11.9.0",
   "scripts": {
+    "start": "node tests/test-server.mjs",
     "serve:test": "node tests/test-server.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "node --test tests/unit/*.test.mjs",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "benchmark": "node scripts/benchmark.mjs benchmarks/local.json"
   },
   "devDependencies": {
-    "playwright": "1.61.1"
+    "@eslint/js": "10.0.1",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "playwright": "1.61.1",
+    "prettier": "3.10.3"
   }
 }

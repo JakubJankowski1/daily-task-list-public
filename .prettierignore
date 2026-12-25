@@ -1,0 +1,10 @@
+node_modules
+.venv
+playwright-report
+test-results
+coverage
+pnpm-lock.yaml
+benchmarks/*.json
+benchmarks/comparison.md
+.pytest_cache
+__pycache__

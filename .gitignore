@@ -2,3 +2,9 @@ node_modules/
 .pnpm-store/
 playwright-report/
 test-results/
+.venv/
+.pytest_cache/
+__pycache__/
+coverage/
+.env*
+benchmarks/local.json
