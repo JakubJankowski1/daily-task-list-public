@@ -77,6 +77,9 @@ export function createStore(onChange, env = globalThis) {
       if (env.navigator?.locks) {
         return await env.navigator.locks.request(STORAGE_KEY, async () => {
           entered = true;
+          // A lock grant can arrive before this tab processes a pending
+          // storage update. Yield on the receiving side before reading too.
+          if (action) await new Promise((resolve) => setTimeout(resolve, 0));
           const result = transact(action);
           await nextTask();
           return result;

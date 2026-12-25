@@ -74,7 +74,7 @@ Open two tabs before adding an item in each. The old implementation wrote each t
 
 The store now re-reads under an origin-wide Web Lock and applies one operation against the latest records. Updates and deletes check the original task snapshot. A stale editor offers **Save as new**. Storage events refresh other tabs without replacing the editor node.
 
-A second experiment revealed a narrower race. Firefox retained 38 of 40 additions in an early stress run even with a lock. Keeping the lock through a subsequent event-loop task gave the browser an opportunity to publish the storage snapshot. The stress case checks all 80 titles in both tabs through observed updates. This mitigation cannot guarantee consistency across all browser implementations. Eight consecutive targeted Firefox runs passed. Older clients that ignore the lock can still compete with this version.
+A second experiment revealed a narrower race. Firefox retained 38 of 40 additions in an early stress run even with a lock. Keeping the lock through a subsequent event-loop task gave the browser an opportunity to publish the storage snapshot. Linux WebKit also lost additions when the next writer read immediately on lock handoff. Writers now yield one event-loop turn after acquiring the lock, allowing a queued update to reach the receiving tab before it reads. The stress case checks all 80 titles in both tabs through observed updates. This mitigation cannot guarantee consistency across all browser implementations. Eight consecutive targeted Firefox runs passed. Older clients that ignore the lock can still compete with this version.
 
 ### 2. Broken data appeared to be an empty list
 

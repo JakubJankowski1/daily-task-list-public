@@ -213,3 +213,26 @@ test("saved local times survive travel and a title edit without disabling persis
     else process.env.TZ = previous;
   }
 });
+
+test("a writer reads the remote snapshot queued at lock handoff", async () => {
+  const db = fixture("[]");
+  const { store } = db.tab();
+  await store.start();
+  const remote = createTask("Remote");
+  const local = createTask("Local");
+  const request = db.env.navigator.locks.request;
+  let visible = "[]";
+  const storage = db.env.localStorage;
+  storage.setItem(STORAGE_KEY, JSON.stringify([remote]));
+  storage.getItem = () => visible;
+  db.env.navigator.locks.request = (key, operation) =>
+    request(key, () => {
+      // The other tab committed, but this tab's cache has a pending update.
+      setTimeout(() => {
+        visible = db.raw();
+      }, 0);
+      return operation();
+    });
+  await store.apply({ type: "add", task: local });
+  assert.deepEqual(JSON.parse(db.raw()), [local, remote]);
+});
