@@ -1,0 +1,820 @@
+{
+  "captured": "2026-12-24T23:03:35.477Z",
+  "revision": "b864b177c8cf89d09f732ffb9d592e11fea9a0c7",
+  "assetsSha256": "0073e3c9c1c5ffe6db91343e72bdab5606228467fdd280b3de0f5cda812c26f1",
+  "environment": {
+    "os": "win32 10.0.26300 x64",
+    "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+    "cores": 22,
+    "node": "v24.19.0",
+    "playwright": "1.61.1",
+    "chrome": "159.0.8154.113"
+  },
+  "protocol": {
+    "version": 1,
+    "now": "2026-06-15T10:00:00Z",
+    "viewport": {
+      "width": 1366,
+      "height": 900
+    },
+    "warmups": 3,
+    "repeats": 15,
+    "timezoneId": "UTC",
+    "locale": "en-US",
+    "reducedMotion": "reduce"
+  },
+  "measurements": [
+    {
+      "count": 50,
+      "operation": "search",
+      "samples": [
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 30
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 36
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 28
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 34
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 29
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 29
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 32
+        }
+      ]
+    },
+    {
+      "count": 50,
+      "operation": "filter",
+      "samples": [
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 34
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 32
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 30
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 30
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 34
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 35
+        }
+      ]
+    },
+    {
+      "count": 50,
+      "operation": "render",
+      "samples": [
+        {
+          "syncMs": 1,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 0,
+          "frameMs": 34
+        },
+        {
+          "syncMs": 0,
+          "frameMs": 32
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 36
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 36
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 0,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 35
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 36
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 35
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 32
+        },
+        {
+          "syncMs": 0,
+          "frameMs": 31
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 32
+        }
+      ]
+    },
+    {
+      "count": 100,
+      "operation": "search",
+      "samples": [
+        {
+          "syncMs": 3,
+          "frameMs": 34
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 49
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 50
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 50
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 33
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 50
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 3,
+          "frameMs": 47
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 47
+        },
+        {
+          "syncMs": 8,
+          "frameMs": 62
+        }
+      ]
+    },
+    {
+      "count": 100,
+      "operation": "filter",
+      "samples": [
+        {
+          "syncMs": 6,
+          "frameMs": 47
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 62
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 65
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 47
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 47
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 45
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 51
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 47
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 43
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 34
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 46
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 48
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 50
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 49
+        }
+      ]
+    },
+    {
+      "count": 100,
+      "operation": "render",
+      "samples": [
+        {
+          "syncMs": 2,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 63
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 63
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 66
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 65
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 62
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 63
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 1,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 49
+        },
+        {
+          "syncMs": 2,
+          "frameMs": 52
+        }
+      ]
+    },
+    {
+      "count": 500,
+      "operation": "search",
+      "samples": [
+        {
+          "syncMs": 17,
+          "frameMs": 95
+        },
+        {
+          "syncMs": 9,
+          "frameMs": 77
+        },
+        {
+          "syncMs": 13,
+          "frameMs": 80
+        },
+        {
+          "syncMs": 11,
+          "frameMs": 80
+        },
+        {
+          "syncMs": 8,
+          "frameMs": 77
+        },
+        {
+          "syncMs": 11,
+          "frameMs": 82
+        },
+        {
+          "syncMs": 15,
+          "frameMs": 80
+        },
+        {
+          "syncMs": 9,
+          "frameMs": 65
+        },
+        {
+          "syncMs": 10,
+          "frameMs": 79
+        },
+        {
+          "syncMs": 10,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 9,
+          "frameMs": 78
+        },
+        {
+          "syncMs": 9,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 12,
+          "frameMs": 82
+        },
+        {
+          "syncMs": 9,
+          "frameMs": 64
+        },
+        {
+          "syncMs": 10,
+          "frameMs": 79
+        }
+      ]
+    },
+    {
+      "count": 500,
+      "operation": "filter",
+      "samples": [
+        {
+          "syncMs": 10,
+          "frameMs": 96
+        },
+        {
+          "syncMs": 13,
+          "frameMs": 98
+        },
+        {
+          "syncMs": 16,
+          "frameMs": 112
+        },
+        {
+          "syncMs": 10,
+          "frameMs": 108
+        },
+        {
+          "syncMs": 9,
+          "frameMs": 80
+        },
+        {
+          "syncMs": 11,
+          "frameMs": 95
+        },
+        {
+          "syncMs": 13,
+          "frameMs": 95
+        },
+        {
+          "syncMs": 12,
+          "frameMs": 98
+        },
+        {
+          "syncMs": 12,
+          "frameMs": 95
+        },
+        {
+          "syncMs": 10,
+          "frameMs": 82
+        },
+        {
+          "syncMs": 12,
+          "frameMs": 108
+        },
+        {
+          "syncMs": 14,
+          "frameMs": 94
+        },
+        {
+          "syncMs": 11,
+          "frameMs": 96
+        },
+        {
+          "syncMs": 11,
+          "frameMs": 111
+        },
+        {
+          "syncMs": 16,
+          "frameMs": 113
+        }
+      ]
+    },
+    {
+      "count": 500,
+      "operation": "render",
+      "samples": [
+        {
+          "syncMs": 3,
+          "frameMs": 84
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 97
+        },
+        {
+          "syncMs": 3,
+          "frameMs": 97
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 114
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 128
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 111
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 116
+        },
+        {
+          "syncMs": 3,
+          "frameMs": 99
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 97
+        },
+        {
+          "syncMs": 3,
+          "frameMs": 112
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 96
+        },
+        {
+          "syncMs": 3,
+          "frameMs": 96
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 97
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 93
+        },
+        {
+          "syncMs": 4,
+          "frameMs": 113
+        }
+      ]
+    },
+    {
+      "count": 1000,
+      "operation": "search",
+      "samples": [
+        {
+          "syncMs": 25,
+          "frameMs": 130
+        },
+        {
+          "syncMs": 20,
+          "frameMs": 113
+        },
+        {
+          "syncMs": 22,
+          "frameMs": 110
+        },
+        {
+          "syncMs": 19,
+          "frameMs": 112
+        },
+        {
+          "syncMs": 17,
+          "frameMs": 111
+        },
+        {
+          "syncMs": 20,
+          "frameMs": 108
+        },
+        {
+          "syncMs": 29,
+          "frameMs": 144
+        },
+        {
+          "syncMs": 19,
+          "frameMs": 110
+        },
+        {
+          "syncMs": 22,
+          "frameMs": 112
+        },
+        {
+          "syncMs": 22,
+          "frameMs": 111
+        },
+        {
+          "syncMs": 19,
+          "frameMs": 112
+        },
+        {
+          "syncMs": 19,
+          "frameMs": 95
+        },
+        {
+          "syncMs": 25,
+          "frameMs": 112
+        },
+        {
+          "syncMs": 26,
+          "frameMs": 126
+        },
+        {
+          "syncMs": 19,
+          "frameMs": 110
+        }
+      ]
+    },
+    {
+      "count": 1000,
+      "operation": "filter",
+      "samples": [
+        {
+          "syncMs": 19,
+          "frameMs": 160
+        },
+        {
+          "syncMs": 27,
+          "frameMs": 191
+        },
+        {
+          "syncMs": 21,
+          "frameMs": 157
+        },
+        {
+          "syncMs": 19,
+          "frameMs": 158
+        },
+        {
+          "syncMs": 25,
+          "frameMs": 145
+        },
+        {
+          "syncMs": 22,
+          "frameMs": 158
+        },
+        {
+          "syncMs": 24,
+          "frameMs": 189
+        },
+        {
+          "syncMs": 22,
+          "frameMs": 157
+        },
+        {
+          "syncMs": 21,
+          "frameMs": 144
+        },
+        {
+          "syncMs": 25,
+          "frameMs": 160
+        },
+        {
+          "syncMs": 25,
+          "frameMs": 172
+        },
+        {
+          "syncMs": 29,
+          "frameMs": 205
+        },
+        {
+          "syncMs": 22,
+          "frameMs": 157
+        },
+        {
+          "syncMs": 23,
+          "frameMs": 156
+        },
+        {
+          "syncMs": 26,
+          "frameMs": 144
+        }
+      ]
+    },
+    {
+      "count": 1000,
+      "operation": "render",
+      "samples": [
+        {
+          "syncMs": 5,
+          "frameMs": 144
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 147
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 162
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 159
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 148
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 160
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 160
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 161
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 144
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 145
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 160
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 164
+        },
+        {
+          "syncMs": 7,
+          "frameMs": 160
+        },
+        {
+          "syncMs": 5,
+          "frameMs": 142
+        },
+        {
+          "syncMs": 6,
+          "frameMs": 144
+        }
+      ]
+    }
+  ]
+}
