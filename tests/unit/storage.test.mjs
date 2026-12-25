@@ -214,7 +214,7 @@ test("saved local times survive travel and a title edit without disabling persis
   }
 });
 
-test("a writer reads the remote snapshot queued at lock handoff", async () => {
+test("a writer reads the remote snapshot delivered after lock handoff", async () => {
   const db = fixture("[]");
   const { store } = db.tab();
   await store.start();
@@ -230,7 +230,7 @@ test("a writer reads the remote snapshot queued at lock handoff", async () => {
       // The other tab committed, but this tab's cache has a pending update.
       setTimeout(() => {
         visible = db.raw();
-      }, 0);
+      }, 5);
       return operation();
     });
   await store.apply({ type: "add", task: local });
